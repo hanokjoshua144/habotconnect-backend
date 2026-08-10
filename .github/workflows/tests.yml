@@ -1,0 +1,35 @@
+name: Run Test Suite
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Django system checks
+        run: python manage.py check
+
+      - name: Run migrations (sqlite, ephemeral CI DB)
+        run: python manage.py migrate
+
+      - name: Run test suite
+        env:
+          PAYMENT_WEBHOOK_SECRET: ci-test-secret
+        run: pytest --maxfail=1

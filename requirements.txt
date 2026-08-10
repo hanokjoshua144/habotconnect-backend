@@ -1,0 +1,5 @@
+Django==6.1.0
+djangorestframework==3.18.0
+requests==2.33.1
+pytest==9.1.1
+pytest-django==4.13.0
